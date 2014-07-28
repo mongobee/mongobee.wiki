@@ -1,5 +1,9 @@
 ## Usage with Spring
 
+You need to instantiate Monjeez object and configure it with your MongoDB credentials. If you use Spring you should instantiate it as a singleton bean in the context. In this case the migration process will be executed automatically with your context startup.
+
+Monjeez can be run manually as well (see below)
+
 ### Defining bean in java code
 
 ```javascript
