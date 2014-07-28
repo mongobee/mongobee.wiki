@@ -35,7 +35,7 @@ runner.setAuth(new MongoAuth("user", "pass"));
 </bean>
 ```
 
-## Execute code directly
+## Execute process manually
 ```javascript
 Monjeez runner = new Monjeez();
 runner.setDbName("yourDbName");  // host must be set
