@@ -1,4 +1,4 @@
-### Usage with Spring
+# Usage with Spring
 
 ## Defining bean in java code
 
@@ -13,7 +13,7 @@ public void monjeez(){
   runner.setChangelogsBasePackage("com.example.yourapp.changelogs"); // package to scan for changesets
 }
 ```
-# Adding authorisation
+### Adding authorisation
 ```javascript
 // ...
 runner.setAuth(new MongoAuth("user", "pass"));
@@ -29,7 +29,7 @@ runner.setAuth(new MongoAuth("user", "pass"));
 </bean>
 ```
 
-### Execute code directly
+# Execute code directly
 ```javascript
 Monjeez runner = new Monjeez();
 runner.setDbName("yourDbName");  // host must be set
@@ -38,6 +38,6 @@ runner.setPort(27017);           // optional: default is 27017
 runner.setEnabled(true);         // optional: default is true
 runner.setChangelogsBasePackage("com.example.yourapp.changelogs"); // package to scan for changesets
 
-runner.execute();
+runner.execute();  // start migration methods
 ```
 
