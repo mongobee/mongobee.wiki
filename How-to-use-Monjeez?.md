@@ -1,6 +1,6 @@
-# Usage with Spring
+## Usage with Spring
 
-## Defining bean in java code
+### Defining bean in java code
 
 ```javascript
 @Bean
@@ -19,7 +19,7 @@ public void monjeez(){
 // ...
 runner.setAuth(new MongoAuth("user", "pass"));
 ```
-## Defining bean in XML 
+### Defining bean in XML 
 
 ```xml
 <bean id="monjeez" class="org.monjeez.Mongeez">
@@ -31,7 +31,7 @@ runner.setAuth(new MongoAuth("user", "pass"));
 </bean>
 ```
 
-# Execute code directly
+## Execute code directly
 ```javascript
 Monjeez runner = new Monjeez();
 runner.setDbName("yourDbName");  // host must be set
