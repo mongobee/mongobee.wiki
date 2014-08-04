@@ -19,27 +19,26 @@ You need to instantiate _Mongobee_ object and configure it with your MongoDB cre
 ```javascript
 @Bean
 public void mongobee(){
-  Mongobee runner = new Mongobee();
-  runner.setDbName("yourDbName");  // host must be set
-  runner.setHost("yourMongoHost"); // optional: default is localhost
-  runner.setPort(27017);           // optional: default is 27017
-  runner.setEnabled(true);         // optional: default is true
+  Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
+  runner.setDbName("yourDbName");  // host must be set if not set in URI
   runner.setChangelogsBasePackage(
        "com.example.yourapp.changelogs"); // package to scan for changesets
+  runner.setEnabled(true);         // optional: default is true
 }
 ```
-### Adding authorisation
+### Mongo URI format
 ```javascript
-// ...
-runner.setAuth(new MongoAuth("user", "pass"));
+mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][/[database[.collection]][?options]]
 ```
+More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb/MongoClientURI.html)
+
 ### Defining bean in XML 
 
 ```xml
 <bean id="mongobee" class="org.monjeez.Mongobee">
+    <constructor-arg value="mongodb://YOUR_DB_HOST:27017/DB_NAME"/> 
     <property name="dbName" value="yourDbName"/>
-    <property name="host" value="yourDbHost"/>
-    <property name="executeEnabled" value="true"/>
+    <property name="enabled" value="true"/>
     <property name="changelogsBasePackage" 
               value="com.example.yourapp.changelogs"/>
 </bean>
@@ -47,14 +46,11 @@ runner.setAuth(new MongoAuth("user", "pass"));
 
 ## Execute process manually
 ```javascript
-Mongobee runner = new Mongobee();
-runner.setDbName("yourDbName");  // host must be set
-runner.setHost("yourMongoHost"); // optional: default is localhost
-runner.setPort(27017);           // optional: default is 27017
-runner.setEnabled(true);         // optional: default is true
-runner.setChangelogsBasePackage(
-     "com.example.yourapp.changelogs"); // package to scan for changesets
-
-runner.execute();  // start migration methods
+  Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
+  runner.setDbName("yourDbName");  // host must be set if not set in URI
+  runner.setChangelogsBasePackage(
+       "com.example.yourapp.changelogs"); // package to scan for changesets
+  runner.setEnabled(true);         // optional: default is true
+  runner.execute();  // start migration methods
 ```
 
