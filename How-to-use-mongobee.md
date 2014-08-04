@@ -1,3 +1,13 @@
+## Adding maven dependency
+
+```xml
+<dependency>
+  <groupId>com.github.mongobee</groupId>
+  <artifactId>mongobee</artifactId>
+  <version>0.4</version>
+</dependency>
+```
+
 ## Usage with Spring
 
 You need to instantiate _Mongobee_ object and configure it with your MongoDB credentials. If you use Spring you should instantiate it as a singleton bean in the context. In this case the migration process will be executed automatically with your context startup.
