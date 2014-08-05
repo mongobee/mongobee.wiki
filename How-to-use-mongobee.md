@@ -30,6 +30,7 @@ public void mongobee(){
 ```javascript
 mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][/[database[.collection]][?options]]
 ```
+
 More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb/MongoClientURI.html)
 
 ### Defining bean in XML 
@@ -45,7 +46,9 @@ More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb
 ```
 
 ## Manual execution
+
 You can use mongobee without spring context. Then you need to execute migration manually by execute() method
+
 ```javascript
   Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
   runner.setDbName("yourDbName");  // host must be set if not set in URI
@@ -76,7 +79,9 @@ public class DatabaseChangelog {
 }
 ```
 *  **@Changelog**
-Class with changesets needs to be annotated by **@Changelog**. There can be more than one changelog class but **order* argument should be provided:
+
+Class with changesets needs to be annotated by **@Changelog**. There can be more than one changelog class but **order** argument should be provided:
+
 ```javascript
 @Changelog(order = "001")
 public class DatabaseChangelog {
@@ -86,9 +91,13 @@ public class DatabaseChangelog {
 Changelogs are sorted by value of **order** argument and changesets are applied due to this order.
 
 * **@Changeset**
-Method annotated by **@Changeset** is taken and applied to the database. History of changesets applied are stored in "dbchangelog" collection in your MongoDB
+
+Method annotated by **@Changeset** is taken and applied to the database. History of changesets applied are stored in _dbchangelog_ collection in your MongoDB
 
 **Parameters**
+
 _order_- String for sorting changesets in one changelog. Sorting in alphabetical order, ascending. It can be a number, date etc.
-_id_- unique name of a changeset
+
+_id_- name of a changeset, **unique** for all changelogs in a Database
+
 _author_ - changeset's author name
