@@ -44,7 +44,8 @@ More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb
 </bean>
 ```
 
-### Execute process manually
+## Manual execution
+You can use mongobee without spring context. Then you need to execute migration manually by execute() method
 ```javascript
   Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
   runner.setDbName("yourDbName");  // host must be set if not set in URI
@@ -56,7 +57,7 @@ More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb
 
 ## Creating changelog
 
-Changelog is a class that contains separate methods, so called changesets.
+Changelog is a class that contains separate changesets.
 
 ```javascript
 package com.example.yourapp.changelogs;
@@ -88,6 +89,6 @@ Changelogs are sorted by value of **order** argument and changesets are applied 
 Method annotated by **@Changeset** is taken and applied to the database. History of changesets applied are stored in "dbchangelog" collection in your MongoDB
 
 **Parameters**
-_order_- String for sorting changesets in one changelog. Sorting in alphabetical order, ascending
+_order_- String for sorting changesets in one changelog. Sorting in alphabetical order, ascending. It can be a number, date etc.
 _id_- unique name of a changeset
 _author_ - changeset's author name
