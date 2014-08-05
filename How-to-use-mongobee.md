@@ -7,6 +7,7 @@
   <version>0.4</version>
 </dependency>
 ```
+[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
 
 ## Usage with Spring
 
