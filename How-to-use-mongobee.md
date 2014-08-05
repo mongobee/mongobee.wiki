@@ -44,7 +44,7 @@ More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb
 </bean>
 ```
 
-## Execute process manually
+### Execute process manually
 ```javascript
   Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
   runner.setDbName("yourDbName");  // host must be set if not set in URI
@@ -54,3 +54,40 @@ More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb
   runner.execute();  // start migration methods
 ```
 
+## Creating changelog
+
+Changelog is a class that contains separate methods, so called changesets.
+
+```javascript
+package com.example.yourapp.changelogs;
+
+@Changelog
+public class DatabaseChangelog {
+  
+  @Changeset(order = "001", id = "initialTest", author = "testAuthor")
+  public void initLoad(Jongo jongo){
+    MongoCollection testingMigration = jongo.getCollection("testingMigration");
+    testingMigration.insert("{test : 1}");
+  }
+
+  // ...
+
+}
+```
+*  **@Changelog**
+Class with changesets needs to be annotated by **@Changelog**. There can be more than one changelog class but **order* argument should be provided:
+```javascript
+@Changelog(order = "001")
+public class DatabaseChangelog {
+  //...
+}
+```
+Changelogs are sorted by value of **order** argument and changesets are applied due to this order.
+
+* **@Changeset**
+Method annotated by **@Changeset** is taken and applied to the database. History of changesets applied are stored in "dbchangelog" collection in your MongoDB
+
+**Parameters**
+_order_- String for sorting changesets in one changelog. Sorting in alphabetical order, ascending
+_id_- unique name of a changeset
+_author_ - changeset's author name
