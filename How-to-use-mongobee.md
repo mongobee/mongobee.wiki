@@ -102,6 +102,8 @@ _id_ - name of a changeset, **unique** for all changelogs in a Database
 
 _author_ - changeset's author name
 
+_runAlways_ - [optional, default: false] changeset will always be executed but only first execution event will be stored in _dbchangelog_ collection
+
 * Changeset method
 
 Method annotated by @Changeset can have one of the following definition:
