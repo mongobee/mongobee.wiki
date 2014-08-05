@@ -68,10 +68,9 @@ package com.example.yourapp.changelogs;
 @Changelog
 public class DatabaseChangelog {
   
-  @Changeset(order = "001", id = "initialTest", author = "testAuthor")
-  public void initLoad(Jongo jongo){
-    MongoCollection testingMigration = jongo.getCollection("testingMigration");
-    testingMigration.insert("{test : 1}");
+  @Changeset(order = "001", id = "someChangeId", author = "testAuthor")
+  public void initLoad(DB db){
+     //...
   }
 
   // ...
@@ -101,3 +100,30 @@ _order_- String for sorting changesets in one changelog. Sorting in alphabetical
 _id_- name of a changeset, **unique** for all changelogs in a Database
 
 _author_ - changeset's author name
+
+* Changeset method
+
+Method annotated by @Changeset can have one of the following definition:
+```javascript
+@Changeset(order = "001", id = "someChangeWithoutArgs", author = "testAuthor")
+public void someChange() {
+   // method without arguments can do some non-db changes
+}
+
+@Changeset(order = "002", id = "someChangeWithDb", author = "testAuthor")
+public void someChange(DB db) {
+  // com.mongodb.DB : original MongoDB driver, operations allowed by driver are possible
+  // example: 
+  DBCollection mycollection = db.getCollection("mycollection ");
+  BasicDBObject doc = new BasicDBObject().append("test", "1");
+  mycollection .insert(doc);
+}
+
+@Changeset(order = "003", id = "someChangeWithJongo", author = "testAuthor")
+public void someChange(Jongo jongo) {
+  // org.jongo.Jongo : Jongo driver can be used, used for simpler notation
+  // example:
+  MongoCollection mycollection = jongo.getCollection("mycollection");
+  mycollection.insert("{test : 1}");
+}
+```
