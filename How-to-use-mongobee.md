@@ -95,9 +95,9 @@ Method annotated by **@Changeset** is taken and applied to the database. History
 
 **Parameters**
 
-_order_- String for sorting changesets in one changelog. Sorting in alphabetical order, ascending. It can be a number, date etc.
+_order_ - String for sorting changesets in one changelog. Sorting in alphabetical order, ascending. It can be a number, date etc.
 
-_id_- name of a changeset, **unique** for all changelogs in a Database
+_id_ - name of a changeset, **unique** for all changelogs in a Database
 
 _author_ - changeset's author name
 
