@@ -19,12 +19,14 @@ You need to instantiate _Mongobee_ object and configure it with your MongoDB cre
 
 ```javascript
 @Bean
-public void mongobee(){
+public Mongobee mongobee(){
   Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
   runner.setDbName("yourDbName");  // host must be set if not set in URI
   runner.setChangelogsBasePackage(
        "com.example.yourapp.changelogs"); // package to scan for changesets
   runner.setEnabled(true);         // optional: default is true
+  
+  return runner;
 }
 ```
 ### Mongo URI format
