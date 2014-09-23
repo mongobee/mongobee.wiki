@@ -15,7 +15,7 @@ You need to instantiate _Mongobee_ object and configure it with your MongoDB cre
 
 **mongobee** can be run manually as well (see below)
 
-### Defining bean in java code
+#### Defining bean in java code
 
 ```javascript
 @Bean
@@ -29,7 +29,7 @@ public Mongobee mongobee(){
   return runner;
 }
 ```
-### Defining bean in XML 
+#### Defining bean in XML 
 
 ```xml
 <bean id="mongobee" class="org.monjeez.Mongobee">
@@ -40,6 +40,31 @@ public Mongobee mongobee(){
               value="com.example.yourapp.changelogs"/>
 </bean>
 ```
+#### @Profile annotation
+
+mongobee accepts Spring's org.springframework.context.annotation. Profile annotation. If a Changelog or Changeset is @Profile-annotated, then it is activated according to in the app's active profile.
+
+Changeset example:
+```javascript
+@Profile("dev")
+@Changeset(author = "testuser", id = "myDevChangest", order = "01")
+public void devEnvOnly(DB db){
+  // ...
+}
+```
+Changelog example:
+```javascript
+@Changelog(order = "1")
+@Profile("test")
+public class ChangelogForTestEnv{
+  @Changeset(author = "testuser", id = "myTestChangest", order = "01")
+  public void testingEnvOnly(DB db){
+    // ...
+  } 
+}
+```
+Requirement: inject Environment object in your Spring application:
+
 
 ## Manual execution
 
