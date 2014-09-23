@@ -4,7 +4,7 @@
 <dependency>
   <groupId>com.github.mongobee</groupId>
   <artifactId>mongobee</artifactId>
-  <version>0.4</version>
+  <version>0.6</version>
 </dependency>
 ```
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
