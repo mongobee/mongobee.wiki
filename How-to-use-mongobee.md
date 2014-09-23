@@ -42,9 +42,10 @@ public Mongobee mongobee(){
 ```
 #### @Profile annotation
 
-mongobee accepts Spring's org.springframework.context.annotation. Profile annotation. If a Changelog or Changeset is @Profile-annotated, then it is activated according to in the app's active profile.
+mongobee accepts Spring's _org.springframework.context.annotation.Profile_ annotation. If a Changelog or Changeset is @Profile-annotated, then it is activated according to in the app's active profile.
 
 Changeset example:
+ - the changeset will be invoke in dev profile
 ```javascript
 @Profile("dev")
 @Changeset(author = "testuser", id = "myDevChangest", order = "01")
@@ -53,6 +54,7 @@ public void devEnvOnly(DB db){
 }
 ```
 Changelog example:
+ - all changesets will be invoke in "test" profile
 ```javascript
 @Changelog(order = "1")
 @Profile("test")
@@ -63,8 +65,16 @@ public class ChangelogForTestEnv{
   } 
 }
 ```
-Requirement: inject Environment object in your Spring application:
+**Requirement** 
+To enable the Profile integration, please inject _org.springframework.core.env.Environment_ object in your Spring application:
+```javascript
+  // in your Bean:
+@Autowired
+Environment environment;
 
+  // in the Mongobee runner:
+runner.setSpringEnvironment(environment);
+```
 
 ## Manual execution
 
