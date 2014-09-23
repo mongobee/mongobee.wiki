@@ -29,13 +29,6 @@ public Mongobee mongobee(){
   return runner;
 }
 ```
-### Mongo URI format
-```javascript
-mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][/[database[.collection]][?options]]
-```
-
-More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb/MongoClientURI.html)
-
 ### Defining bean in XML 
 
 ```xml
@@ -60,6 +53,14 @@ You can use mongobee without spring context. Then you need to execute migration 
   runner.setEnabled(true);         // optional: default is true
   runner.execute();  // start migration methods
 ```
+
+### Mongo URI format
+```javascript
+mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][/[database[.collection]][?options]]
+```
+
+More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb/MongoClientURI.html)
+
 
 ## Creating changelog
 
