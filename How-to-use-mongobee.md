@@ -32,7 +32,7 @@ public Mongobee mongobee(){
 #### Defining bean in XML 
 
 ```xml
-<bean id="mongobee" class="org.monjeez.Mongobee">
+<bean id="mongobee" class="com.github.mongobee.Mongobee">
     <constructor-arg value="mongodb://YOUR_DB_HOST:27017/DB_NAME"/> 
     <property name="dbName" value="yourDbName"/>
     <property name="enabled" value="true"/>
