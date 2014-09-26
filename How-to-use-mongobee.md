@@ -4,7 +4,7 @@
 <dependency>
   <groupId>com.github.mongobee</groupId>
   <artifactId>mongobee</artifactId>
-  <version>0.6</version>
+  <version>0.7</version>
 </dependency>
 ```
 Latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
@@ -41,7 +41,6 @@ public Mongobee mongobee(){
 </bean>
 ```
 #### @Profile annotation 
-_Not yet available in 0.6. Will be integrated in 0.7_
 
 mongobee accepts Spring's _org.springframework.context.annotation.Profile_ annotation. If a Changelog or Changeset is @Profile-annotated, then it is activated according to in the app's active profile.
 
