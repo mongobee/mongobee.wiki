@@ -9,11 +9,14 @@ Maven
 ```
 Gradle
 ```javascript
-compile 'org.javassist:javassist:3.18.2-GA' // workaround for ${javassist.version} placeholder issue
+compile 'org.javassist:javassist:3.18.2-GA' // workaround for ${javassist.version} placeholder issue*
 compile 'com.github.mongobee:mongobee:0.7'
 ```
 
 Latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
+
+
+<sub>*[Gradle issue](http://stackoverflow.com/questions/24712717/gradle-build-failing-with-coud-not-resolve-javassist-version-illegal-c)</sub>
 
 ## Usage with Spring
 
