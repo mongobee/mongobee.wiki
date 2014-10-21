@@ -16,7 +16,7 @@ compile 'com.github.mongobee:mongobee:0.7'
 Latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
 
 
-<sub>*[Gradle issue](http://stackoverflow.com/questions/24712717/gradle-build-failing-with-coud-not-resolve-javassist-version-illegal-c)</sub>
+<sub>*<a href="http://stackoverflow.com/questions/24712717/gradle-build-failing-with-coud-not-resolve-javassist-version-illegal-c" target="_blank">Gradle issue</a></sub>
 
 ## Usage with Spring
 
