@@ -1,5 +1,5 @@
 ## Adding maven dependency
-
+Maven
 ```xml
 <dependency>
   <groupId>com.github.mongobee</groupId>
@@ -7,6 +7,12 @@
   <version>0.7</version>
 </dependency>
 ```
+Gradle
+```javascript
+compile 'org.javassist:javassist:3.18.2-GA' // workaround for ${javassist.version} placeholder issue
+compile 'com.github.mongobee:mongobee:0.7'
+```
+
 Latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
 
 ## Usage with Spring
