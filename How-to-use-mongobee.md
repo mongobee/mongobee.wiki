@@ -23,7 +23,7 @@ You need to instantiate _Mongobee_ object and configure it with your MongoDB cre
 
 #### Defining bean in java code
 
-```javascript
+```java
 @Bean
 public Mongobee mongobee(){
   Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
@@ -37,7 +37,7 @@ public Mongobee mongobee(){
 ```
 #### Defining bean in XML 
 
-```xml
+```java
 <bean id="mongobee" class="com.github.mongobee.Mongobee">
     <constructor-arg value="mongodb://YOUR_DB_HOST:27017/DB_NAME"/> 
     <property name="dbName" value="yourDbName"/>
@@ -52,7 +52,7 @@ mongobee accepts Spring's _org.springframework.context.annotation.Profile_ annot
 
 Changeset example:
  - the changeset will be invoke in dev profile
-```javascript
+```java
 @Profile("dev")
 @Changeset(author = "testuser", id = "myDevChangest", order = "01")
 public void devEnvOnly(DB db){
@@ -61,7 +61,7 @@ public void devEnvOnly(DB db){
 ```
 Changelog example:
  - all changesets will be invoke in "test" profile
-```javascript
+```java
 @Changelog(order = "1")
 @Profile("test")
 public class ChangelogForTestEnv{
@@ -73,7 +73,7 @@ public class ChangelogForTestEnv{
 ```
 **Requirement** 
 To enable the Profile integration, please inject _org.springframework.core.env.Environment_ object in your Spring application:
-```javascript
+```java
   // in your Bean:
 @Autowired
 Environment environment;
@@ -81,12 +81,19 @@ Environment environment;
   // in the Mongobee runner:
 runner.setSpringEnvironment(environment);
 ```
-
-## Manual execution
+or in Bean definition
+```java
+@Bean @Autowired
+public Mongobee mongobee(Environment environment) {
+    Mongobee runner = new Mongobee(uri);
+    runner.setSpringEnvironment(environment)
+    //... etc
+}
+```
 
 You can use mongobee without spring context. Then you need to execute migration manually by execute() method
 
-```javascript
+```java
   Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
   runner.setDbName("yourDbName");  // host must be set if not set in URI
   runner.setChangelogsBasePackage(
@@ -107,7 +114,7 @@ More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb
 
 Changelog is a class that contains separate changesets.
 
-```javascript
+```java
 package com.example.yourapp.changelogs;
 
 @Changelog
@@ -126,7 +133,7 @@ public class DatabaseChangelog {
 
 Class with changesets needs to be annotated by **@Changelog**. There can be more than one changelog class but **order** argument should be provided:
 
-```javascript
+```java
 @Changelog(order = "001")
 public class DatabaseChangelog {
   //...
@@ -151,7 +158,7 @@ _runAlways_ - [optional, default: false] changeset will always be executed but o
 * Changeset method
 
 Method annotated by @Changeset can have one of the following definition:
-```javascript
+```java
 @Changeset(order = "001", id = "someChangeWithoutArgs", author = "testAuthor")
 public void someChange() {
    // method without arguments can do some non-db changes
