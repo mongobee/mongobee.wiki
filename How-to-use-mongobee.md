@@ -155,7 +155,7 @@ public void someChange(Jongo jongo) {
 }
 ```
 
-## 6. Using @Profile annotation 
+## 6. Using @Profile annotation <a name="secprofile"></a>
 
 **mongobee** accepts Spring's _org.springframework.context.annotation.Profile_ annotation. If a Changelog or Changeset is @Profile-annotated, then it is activated according to in the app's active profile.
 
