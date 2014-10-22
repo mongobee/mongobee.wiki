@@ -1,5 +1,5 @@
-## Adding maven dependency
-Maven
+## 1. Adding maven dependency
+1.1. Maven
 ```xml
 <dependency>
   <groupId>com.github.mongobee</groupId>
@@ -7,7 +7,7 @@ Maven
   <version>0.7</version>
 </dependency>
 ```
-Gradle
+1.2. Gradle
 ```javascript
 compile 'org.javassist:javassist:3.18.2-GA' // workaround for ${javassist.version} placeholder issue*
 compile 'com.github.mongobee:mongobee:0.7'
@@ -18,13 +18,13 @@ Latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-centr
 
 <sub>*<a href="http://stackoverflow.com/questions/24712717/gradle-build-failing-with-coud-not-resolve-javassist-version-illegal-c" target="_blank">Gradle issue</a></sub>
 
-## Usage with Spring
+## 2. Usage with Spring
 
 You need to instantiate _Mongobee_ object and configure it with your MongoDB credentials. If you use Spring you should instantiate it as a singleton bean in the context. In this case the migration process will be executed automatically with your context startup.
 
 **mongobee** can be run manually as well (see below)
 
-#### Defining bean in java code
+#### 2.1. Defining bean in java code
 
 ```java
 @Bean
@@ -38,7 +38,7 @@ public Mongobee mongobee(){
   return runner;
 }
 ```
-#### Defining bean in XML 
+#### 2.2. Defining bean in XML 
 
 ```java
 <bean id="mongobee" class="com.github.mongobee.Mongobee">
@@ -49,42 +49,11 @@ public Mongobee mongobee(){
               value="com.example.yourapp.changelogs"/>
 </bean>
 ```
-#### @Profile annotation 
+#### 2.3. Enabling @Profile annotation (option)
 
-mongobee accepts Spring's _org.springframework.context.annotation.Profile_ annotation. If a Changelog or Changeset is @Profile-annotated, then it is activated according to in the app's active profile.
+To enable the @Profile integration (see section 6.), please inject _org.springframework.core.env.Environment_ to you runner.
 
-Changeset example:
- - the changeset will be invoke in dev profile
-```java
-@Profile("dev")
-@Changeset(author = "testuser", id = "myDevChangest", order = "01")
-public void devEnvOnly(DB db){
-  // ...
-}
-```
-Changelog example:
- - all changesets will be invoke in "test" profile
-```java
-@Changelog(order = "1")
-@Profile("test")
-public class ChangelogForTestEnv{
-  @Changeset(author = "testuser", id = "myTestChangest", order = "01")
-  public void testingEnvOnly(DB db){
-    // ...
-  } 
-}
-```
-**Requirement** 
-To enable the Profile integration, please inject _org.springframework.core.env.Environment_ object in your Spring application:
-```java
-  // in your Bean:
-@Autowired
-Environment environment;
-
-  // in the Mongobee runner:
-runner.setSpringEnvironment(environment);
-```
-or in Bean definition
+Example:
 ```java
 @Bean @Autowired
 public Mongobee mongobee(Environment environment) {
@@ -93,8 +62,9 @@ public Mongobee mongobee(Environment environment) {
     //... etc
 }
 ```
+## 3. Manual usage
 
-You can use mongobee without spring context. Then you need to execute migration manually by execute() method
+You can use **mongobee** without spring context. Then you need to execute migration manually by execute() method
 
 ```java
   Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
@@ -105,7 +75,7 @@ You can use mongobee without spring context. Then you need to execute migration 
   runner.execute();  // start migration methods
 ```
 
-### Mongo URI format
+## 4. Mongo URI format
 ```javascript
 mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][/[database[.collection]][?options]]
 ```
@@ -113,7 +83,7 @@ mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][
 More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb/MongoClientURI.html)
 
 
-## Creating changelog
+## 5. Creating changelog
 
 Changelog is a class that contains separate changesets.
 
@@ -132,7 +102,7 @@ public class DatabaseChangelog {
 
 }
 ```
-*  **@Changelog**
+#### 5.1. @Changelog
 
 Class with changesets needs to be annotated by **@Changelog**. There can be more than one changelog class but **order** argument should be provided:
 
@@ -144,7 +114,7 @@ public class DatabaseChangelog {
 ```
 Changelogs are sorted by value of **order** argument and changesets are applied due to this order.
 
-* **@Changeset**
+#### 5.2. @Changeset
 
 Method annotated by **@Changeset** is taken and applied to the database. History of changesets applied are stored in _dbchangelog_ collection in your MongoDB
 
@@ -158,7 +128,7 @@ _author_ - changeset's author name
 
 _runAlways_ - [optional, default: false] changeset will always be executed but only first execution event will be stored in _dbchangelog_ collection
 
-* Changeset method
+* 5.2.1 . Changeset method
 
 Method annotated by @Changeset can have one of the following definition:
 ```java
@@ -182,5 +152,50 @@ public void someChange(Jongo jongo) {
   // example:
   MongoCollection mycollection = jongo.getCollection("mycollection");
   mycollection.insert("{test : 1}");
+}
+```
+
+## 6. Using @Profile annotation 
+
+**mongobee** accepts Spring's _org.springframework.context.annotation.Profile_ annotation. If a Changelog or Changeset is @Profile-annotated, then it is activated according to in the app's active profile.
+
+Changeset example:
+ - the changeset will be invoke in dev profile
+```java
+@Profile("dev")
+@Changeset(author = "testuser", id = "myDevChangest", order = "01")
+public void devEnvOnly(DB db){
+  // ...
+}
+```
+Changelog example:
+ - all changesets will be invoke in "test" profile
+```java
+@Changelog(order = "1")
+@Profile("test")
+public class ChangelogForTestEnv{
+  @Changeset(author = "testuser", id = "myTestChangest", order = "01")
+  public void testingEnvOnly(DB db){
+    // ...
+  } 
+}
+```
+**Requirement** 
+To enable the Profile integration, please inject _org.springframework.core.env.Environment_ to Mongobee runner from your Spring application:
+```java
+  // in your Bean:
+@Autowired
+Environment environment;
+
+  // in the Mongobee runner:
+runner.setSpringEnvironment(environment);
+```
+or in Bean definition
+```java
+@Bean @Autowired
+public Mongobee mongobee(Environment environment) {
+    Mongobee runner = new Mongobee(uri);
+    runner.setSpringEnvironment(environment)
+    //... etc
 }
 ```
