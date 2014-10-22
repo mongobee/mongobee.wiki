@@ -1,4 +1,4 @@
-## 1. Adding maven dependency
+## 1. Adding maven dependency <a name="secmaven"></a>
 1.1. Maven
 ```xml
 <dependency>
@@ -18,7 +18,7 @@ Latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-centr
 
 <sub>*<a href="http://stackoverflow.com/questions/24712717/gradle-build-failing-with-coud-not-resolve-javassist-version-illegal-c" target="_blank">Gradle issue</a></sub>
 
-## 2. Usage with Spring
+## 2. Usage with Spring <a name="secspring"></a>
 
 You need to instantiate _Mongobee_ object and configure it with your MongoDB credentials. If you use Spring you should instantiate it as a singleton bean in the context. In this case the migration process will be executed automatically with your context startup.
 
@@ -38,7 +38,7 @@ public Mongobee mongobee(){
   return runner;
 }
 ```
-#### 2.2. Defining bean in XML 
+#### 2.2. Defining bean in XML  <a name="secxml"></a>
 
 ```java
 <bean id="mongobee" class="com.github.mongobee.Mongobee">
@@ -49,7 +49,7 @@ public Mongobee mongobee(){
               value="com.example.yourapp.changelogs"/>
 </bean>
 ```
-#### 2.3. Enabling @Profile annotation (option)
+#### 2.3. Enabling @Profile annotation (option) <a name="secprofileen"></a>
 
 To enable the @Profile integration (see section 6.), please inject _org.springframework.core.env.Environment_ to you runner.
 
@@ -62,7 +62,7 @@ public Mongobee mongobee(Environment environment) {
     //... etc
 }
 ```
-## 3. Manual usage
+## 3. Manual usage  <a name="secmanual"></a>
 
 You can use **mongobee** without spring context. Then you need to execute migration manually by execute() method
 
@@ -75,7 +75,7 @@ You can use **mongobee** without spring context. Then you need to execute migrat
   runner.execute();  // start migration methods
 ```
 
-## 4. Mongo URI format
+## 4. Mongo URI format <a name="securi"></a>
 ```javascript
 mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][/[database[.collection]][?options]]
 ```
@@ -83,7 +83,7 @@ mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][
 More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb/MongoClientURI.html)
 
 
-## 5. Creating changelog
+## 5. Creating changelog  <a name="secchangelog"></a>
 
 Changelog is a class that contains separate changesets.
 
