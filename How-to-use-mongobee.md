@@ -102,6 +102,10 @@ public class DatabaseChangelog {
 
 }
 ```
+
+<small><b>* Since version 0.8 ChangeLog and ChangeSet annotations were renamed</b> (previously Changelog and Changeset)</small>
+
+
 #### 5.1. @ChangeLog
 
 Class with change sets needs to be annotated by **@ChangeLog**. There can be more than one change log class but **order** argument should be provided:
