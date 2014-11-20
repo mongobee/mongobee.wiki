@@ -4,13 +4,13 @@
 <dependency>
   <groupId>com.github.mongobee</groupId>
   <artifactId>mongobee</artifactId>
-  <version>0.7</version>
+  <version>0.8</version>
 </dependency>
 ```
 1.2. Gradle
 ```javascript
 compile 'org.javassist:javassist:3.18.2-GA' // workaround for ${javassist.version} placeholder issue*
-compile 'com.github.mongobee:mongobee:0.7'
+compile 'com.github.mongobee:mongobee:0.8'
 ```
 
 Latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
@@ -102,21 +102,21 @@ public class DatabaseChangelog {
 
 }
 ```
-#### 5.1. @Changelog
+#### 5.1. @ChangeLog
 
-Class with changesets needs to be annotated by **@Changelog**. There can be more than one changelog class but **order** argument should be provided:
+Class with changesets needs to be annotated by **@ChangeLog**. There can be more than one changelog class but **order** argument should be provided:
 
 ```java
-@Changelog(order = "001")
+@ChangeLog(order = "001")
 public class DatabaseChangelog {
   //...
 }
 ```
-Changelogs are sorted by value of **order** argument and changesets are applied due to this order.
+ChangeLogs are sorted by value of **order** argument and changesets are applied due to this order.
 
-#### 5.2. @Changeset
+#### 5.2. @ChangeSet
 
-Method annotated by **@Changeset** is taken and applied to the database. History of changesets applied are stored in _dbchangelog_ collection in your MongoDB
+Method annotated by **@ChangeSet** is taken and applied to the database. History of changesets applied are stored in _dbchangelog_ collection in your MongoDB
 
 **Parameters**
 
@@ -128,16 +128,16 @@ _author_ - changeset's author name
 
 _runAlways_ - [optional, default: false] changeset will always be executed but only first execution event will be stored in _dbchangelog_ collection
 
-* 5.2.1 . Changeset method
+* 5.2.1 . Change set method
 
-Method annotated by @Changeset can have one of the following definition:
+Method annotated by @ChangeSet can have one of the following definition:
 ```java
-@Changeset(order = "001", id = "someChangeWithoutArgs", author = "testAuthor")
+@ChangeSet(order = "001", id = "someChangeWithoutArgs", author = "testAuthor")
 public void someChange() {
    // method without arguments can do some non-db changes
 }
 
-@Changeset(order = "002", id = "someChangeWithDb", author = "testAuthor")
+@ChangeSet(order = "002", id = "someChangeWithDb", author = "testAuthor")
 public void someChange(DB db) {
   // com.mongodb.DB : original MongoDB driver, operations allowed by driver are possible
   // example: 
@@ -146,7 +146,7 @@ public void someChange(DB db) {
   mycollection .insert(doc);
 }
 
-@Changeset(order = "003", id = "someChangeWithJongo", author = "testAuthor")
+@ChangeSet(order = "003", id = "someChangeWithJongo", author = "testAuthor")
 public void someChange(Jongo jongo) {
   // org.jongo.Jongo : Jongo driver can be used, used for simpler notation
   // example:
@@ -157,24 +157,24 @@ public void someChange(Jongo jongo) {
 
 ## 6. Using @Profile annotation <a name="secprofile"></a>
 
-**mongobee** accepts Spring's _org.springframework.context.annotation.Profile_ annotation. If a Changelog or Changeset is @Profile-annotated, then it is activated according to in the app's active profile.
+**mongobee** accepts Spring's _org.springframework.context.annotation.Profile_ annotation. If a ChangeLog or ChangeSet is @Profile-annotated, then it is activated according to in the app's active profile.
 
 Changeset example:
  - the changeset will be invoke in dev profile
 ```java
 @Profile("dev")
-@Changeset(author = "testuser", id = "myDevChangest", order = "01")
+@ChangeSet(author = "testuser", id = "myDevChangest", order = "01")
 public void devEnvOnly(DB db){
   // ...
 }
 ```
-Changelog example:
- - all changesets will be invoke in "test" profile
+ChangeLog example:
+ - all change sets will be invoke in "test" profile
 ```java
-@Changelog(order = "1")
+@ChangeLog(order = "1")
 @Profile("test")
 public class ChangelogForTestEnv{
-  @Changeset(author = "testuser", id = "myTestChangest", order = "01")
+  @ChangeSet(author = "testuser", id = "myTestChangest", order = "01")
   public void testingEnvOnly(DB db){
     // ...
   } 
