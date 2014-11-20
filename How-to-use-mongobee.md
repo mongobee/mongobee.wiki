@@ -83,17 +83,17 @@ mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][
 More details: [MongoClientURI docs](http://api.mongodb.org/java/2.12/com/mongodb/MongoClientURI.html)
 
 
-## 5. Creating changelog  <a name="secchangelog"></a>
+## 5. Creating change logs  <a name="secchangelog"></a>
 
-Changelog is a class that contains separate changesets.
+ChangeLog is a class that contains separate ChangeSets.
 
 ```java
 package com.example.yourapp.changelogs;
 
-@Changelog
+@ChangeLog
 public class DatabaseChangelog {
   
-  @Changeset(order = "001", id = "someChangeId", author = "testAuthor")
+  @ChangeSet(order = "001", id = "someChangeId", author = "testAuthor")
   public void initLoad(DB db){
      //...
   }
@@ -104,7 +104,7 @@ public class DatabaseChangelog {
 ```
 #### 5.1. @ChangeLog
 
-Class with changesets needs to be annotated by **@ChangeLog**. There can be more than one changelog class but **order** argument should be provided:
+Class with change sets needs to be annotated by **@ChangeLog**. There can be more than one change log class but **order** argument should be provided:
 
 ```java
 @ChangeLog(order = "001")
