@@ -4,7 +4,7 @@
 <dependency>
   <groupId>com.github.mongobee</groupId>
   <artifactId>mongobee</artifactId>
-  <version>0.8</version>
+  <version>0.9</version>
 </dependency>
 ```
 1.2. Gradle
