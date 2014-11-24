@@ -10,7 +10,7 @@
 1.2. Gradle
 ```javascript
 compile 'org.javassist:javassist:3.18.2-GA' // workaround for ${javassist.version} placeholder issue*
-compile 'com.github.mongobee:mongobee:0.8'
+compile 'com.github.mongobee:mongobee:0.9'
 ```
 
 Latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
