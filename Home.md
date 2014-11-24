@@ -1,6 +1,6 @@
 ![mongobee](https://raw.githubusercontent.com/mongobee/mongobee/master/misc/mongobee_min.png)
 
-* Latest version: **0.8**  _"oh snowman"_
+* Latest version: **0.9**
 
 * [How to use mongobee](https://github.com/mongobee/mongobee/wiki/How-to-use-mongobee)
 
