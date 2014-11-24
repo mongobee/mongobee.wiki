@@ -143,7 +143,7 @@ public void someChange() {
 
 @ChangeSet(order = "002", id = "someChangeWithDb", author = "testAuthor")
 public void someChange(DB db) {
-  // com.mongodb.DB : original MongoDB driver, operations allowed by driver are possible
+  // type: com.mongodb.DB : original MongoDB driver, operations allowed by driver are possible
   // example: 
   DBCollection mycollection = db.getCollection("mycollection ");
   BasicDBObject doc = new BasicDBObject().append("test", "1");
@@ -152,10 +152,18 @@ public void someChange(DB db) {
 
 @ChangeSet(order = "003", id = "someChangeWithJongo", author = "testAuthor")
 public void someChange(Jongo jongo) {
-  // org.jongo.Jongo : Jongo driver can be used, used for simpler notation
+  // type: org.jongo.Jongo : Jongo driver can be used, used for simpler notation
   // example:
   MongoCollection mycollection = jongo.getCollection("mycollection");
   mycollection.insert("{test : 1}");
+}
+
+@ChangeSet(order = "004", id = "someChangeWithSpringDataTemplate", author = "testAuthor")
+public void someChange(MongoTemplate jongo) {
+  // type: org.springframework.data.mongodb.core.MongoTemplate
+  // Spring Data integration allows using MongoTemplate in the ChangeSet
+  // example:
+  mongoTemplate.save(myEntity);
 }
 ```
 
