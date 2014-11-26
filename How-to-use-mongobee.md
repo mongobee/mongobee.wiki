@@ -159,7 +159,7 @@ public void someChange(Jongo jongo) {
 }
 
 @ChangeSet(order = "004", id = "someChangeWithSpringDataTemplate", author = "testAuthor")
-public void someChange(MongoTemplate jongo) {
+public void someChange(MongoTemplate template) {
   // type: org.springframework.data.mongodb.core.MongoTemplate
   // Spring Data integration allows using MongoTemplate in the ChangeSet
   // example:
