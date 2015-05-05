@@ -5,7 +5,9 @@ Mongobee depends on mongo-java-driver. If your application has mongo-java-driver
 Known exception:
 
 ```javascript
-com.mongodb.WriteConcernException: { "serverUsed" : "localhost" , "err" : "invalid ns to index" , "code" : 10096 , "n" : 0 , "connectionId" : 955 , "ok" : 1.0}
+com.mongodb.WriteConcernException: { "serverUsed" : "localhost" , 
+"err" : "invalid ns to index" , "code" : 10096 , "n" : 0 , 
+"connectionId" : 955 , "ok" : 1.0}
 ```
 
 **Workaround**:
