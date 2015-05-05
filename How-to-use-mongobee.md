@@ -31,7 +31,7 @@ You need to instantiate _Mongobee_ object and configure it with your MongoDB cre
 public Mongobee mongobee(){
   Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
   runner.setDbName("yourDbName");  // host must be set if not set in URI
-  runner.setChangelogsBasePackage(
+  runner.setChangeLogsScanPackage(
        "com.example.yourapp.changelogs"); // package to scan for changesets
   runner.setEnabled(true);         // optional: default is true
   
