@@ -45,7 +45,7 @@ public Mongobee mongobee(){
     <constructor-arg value="mongodb://YOUR_DB_HOST:27017/DB_NAME"/> 
     <property name="dbName" value="yourDbName"/>
     <property name="enabled" value="true"/>
-    <property name="changelogsBasePackage" 
+    <property name="changeLogsScanPackage" 
               value="com.example.yourapp.changelogs"/>
 </bean>
 ```
@@ -69,7 +69,7 @@ You can use **mongobee** without spring context. Then you need to execute migrat
 ```java
   Mongobee runner = new Mongobee("mongodb://YOUR_DB_HOST:27017/DB_NAME");
   runner.setDbName("yourDbName");  // host must be set if not set in URI
-  runner.setChangelogsBasePackage(
+  runner.setChangeLogsScanPackage(
        "com.example.yourapp.changelogs"); // package to scan for changesets
   runner.setEnabled(true);         // optional: default is true
   runner.execute();  // start migration methods
