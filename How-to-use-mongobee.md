@@ -141,16 +141,26 @@ public void someChange() {
    // method without arguments can do some non-db changes
 }
 
-@ChangeSet(order = "002", id = "someChangeWithDb", author = "testAuthor")
-public void someChange(DB db) {
-  // type: com.mongodb.DB : original MongoDB driver, operations allowed by driver are possible
+@ChangeSet(order = "002", id = "someChangeWithMongoDatabase", author = "testAuthor")
+public void someChange(MongoDatabase db) {
+  // type: com.mongodb.client.MongoDatabase : original MongoDB driver v. 3.x, operations allowed by driver are possible
   // example: 
-  DBCollection mycollection = db.getCollection("mycollection ");
+  MongoCollection<Document> mycollection = db.getCollection("mycollection");
+  Document doc = new Document("testName", "example").append("test", "1");
+  mycollection.insertOne(doc);
+}
+
+@ChangeSet(order = "003", id = "someChangeWithDb", author = "testAuthor")
+public void someChange(DB db) {
+  // This is deprecated in mongo-java-driver 3.x, use MongoDatabase instead
+  // type: com.mongodb.DB : original MongoDB driver v. 2.x, operations allowed by driver are possible
+  // example: 
+  DBCollection mycollection = db.getCollection("mycollection");
   BasicDBObject doc = new BasicDBObject().append("test", "1");
   mycollection .insert(doc);
 }
 
-@ChangeSet(order = "003", id = "someChangeWithJongo", author = "testAuthor")
+@ChangeSet(order = "004", id = "someChangeWithJongo", author = "testAuthor")
 public void someChange(Jongo jongo) {
   // type: org.jongo.Jongo : Jongo driver can be used, used for simpler notation
   // example:
@@ -158,7 +168,7 @@ public void someChange(Jongo jongo) {
   mycollection.insert("{test : 1}");
 }
 
-@ChangeSet(order = "004", id = "someChangeWithSpringDataTemplate", author = "testAuthor")
+@ChangeSet(order = "005", id = "someChangeWithSpringDataTemplate", author = "testAuthor")
 public void someChange(MongoTemplate mongoTemplate) {
   // type: org.springframework.data.mongodb.core.MongoTemplate
   // Spring Data integration allows using MongoTemplate in the ChangeSet
