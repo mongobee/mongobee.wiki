@@ -137,12 +137,12 @@ _runAlways_ - [optional, default: false] changeset will always be executed but o
 Method annotated by @ChangeSet can have one of the following definition:
 ```java
 @ChangeSet(order = "001", id = "someChangeWithoutArgs", author = "testAuthor")
-public void someChange() {
+public void someChange1() {
    // method without arguments can do some non-db changes
 }
 
 @ChangeSet(order = "002", id = "someChangeWithMongoDatabase", author = "testAuthor")
-public void someChange(MongoDatabase db) {
+public void someChange2(MongoDatabase db) {
   // type: com.mongodb.client.MongoDatabase : original MongoDB driver v. 3.x, operations allowed by driver are possible
   // example: 
   MongoCollection<Document> mycollection = db.getCollection("mycollection");
@@ -151,7 +151,7 @@ public void someChange(MongoDatabase db) {
 }
 
 @ChangeSet(order = "003", id = "someChangeWithDb", author = "testAuthor")
-public void someChange(DB db) {
+public void someChange3(DB db) {
   // This is deprecated in mongo-java-driver 3.x, use MongoDatabase instead
   // type: com.mongodb.DB : original MongoDB driver v. 2.x, operations allowed by driver are possible
   // example: 
@@ -161,7 +161,7 @@ public void someChange(DB db) {
 }
 
 @ChangeSet(order = "004", id = "someChangeWithJongo", author = "testAuthor")
-public void someChange(Jongo jongo) {
+public void someChange4(Jongo jongo) {
   // type: org.jongo.Jongo : Jongo driver can be used, used for simpler notation
   // example:
   MongoCollection mycollection = jongo.getCollection("mycollection");
@@ -169,7 +169,7 @@ public void someChange(Jongo jongo) {
 }
 
 @ChangeSet(order = "005", id = "someChangeWithSpringDataTemplate", author = "testAuthor")
-public void someChange(MongoTemplate mongoTemplate) {
+public void someChange5(MongoTemplate mongoTemplate) {
   // type: org.springframework.data.mongodb.core.MongoTemplate
   // Spring Data integration allows using MongoTemplate in the ChangeSet
   // example:
