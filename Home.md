@@ -1,9 +1,5 @@
 ![mongobee](https://raw.githubusercontent.com/mongobee/mongobee/master/misc/mongobee_min.png)
 
-* Latest version: **0.9**
-
-* [How to use mongobee](https://github.com/mongobee/mongobee/wiki/How-to-use-mongobee)
-
-* [Known issues](https://github.com/mongobee/mongobee/wiki/Known-issues)
+Docs moved to README.md file on [the main site](https://github.com/mongobee/mongobee).
 
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
