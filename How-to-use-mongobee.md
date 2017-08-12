@@ -4,13 +4,13 @@
 <dependency>
   <groupId>com.github.mongobee</groupId>
   <artifactId>mongobee</artifactId>
-  <version>0.12</version>
+  <version>0.13</version>
 </dependency>
 ```
 1.2. Gradle
 ```javascript
 compile 'org.javassist:javassist:3.18.2-GA' // workaround for ${javassist.version} placeholder issue*
-compile 'com.github.mongobee:mongobee:0.12'
+compile 'com.github.mongobee:mongobee:0.13'
 ```
 
 Latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mongobee/mongobee)
